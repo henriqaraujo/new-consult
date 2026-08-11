@@ -2134,7 +2134,17 @@ textarea {
   .hero-content {
     align-content: end;
     max-width: min(100%, 38rem);
-    padding-bottom: 5.8rem;
+    min-height: 100svh;
+    padding-bottom: clamp(3.5rem, 12vw, 5rem);
+  }
+
+  .hero-media {
+    transform: none !important;
+  }
+
+  .hero-media img {
+    animation: none;
+    transform: none !important;
   }
 
   .hero-overlay {
@@ -2150,15 +2160,14 @@ textarea {
   .about-section {
     height: auto;
     min-height: auto;
-    padding-top: clamp(6rem, 16vw, 9rem);
-    padding-bottom: clamp(6rem, 16vw, 9rem);
+    gap: clamp(2rem, 7vw, 3rem);
+    padding-top: clamp(4.5rem, 13vw, 6rem);
+    padding-bottom: clamp(3rem, 10vw, 4.5rem);
     text-align: left;
   }
 
   .about-section::after {
-    background:
-      linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.96) 46%, rgba(255, 255, 255, 0.18) 100%),
-      radial-gradient(circle at 70% 72%, rgba(13, 94, 175, 0.08), transparent 20rem);
+    display: none;
   }
 
   .about-brand {
@@ -2173,23 +2182,33 @@ textarea {
     width: min(100%, 42rem);
   }
 
+  .about-insight {
+    display: none;
+  }
+
   .about-photo {
     position: relative;
+    z-index: 1;
     right: auto;
     bottom: auto;
     width: 100%;
-    min-height: min(70vw, 30rem);
+    min-height: 0;
     max-height: none;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
+    overflow: visible;
   }
 
   .about-photo::before {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.2));
+    display: none;
   }
 
   .about-photo img {
-    object-fit: cover;
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+    object-fit: contain;
     object-position: center;
+    transform: none !important;
   }
 
   .value-item,
@@ -2690,6 +2709,153 @@ textarea {
     height: 3.25rem;
   }
 
+}
+
+@media (max-width: 768px) {
+  .service-panel {
+    position: relative;
+    top: auto;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 5vw, 2rem);
+    min-height: 100vh;
+    height: auto;
+    padding: calc(var(--header-height) + 1.5rem) clamp(1.125rem, 5vw, 1.5rem) clamp(3rem, 10vw, 4.5rem);
+    overflow: visible;
+  }
+
+  .service-decoration {
+    display: none;
+  }
+
+  .service-panel__index {
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0;
+  }
+
+  .service-panel__index strong {
+    font-size: clamp(2.5rem, 12vw, 3.625rem);
+    line-height: 0.9;
+  }
+
+  .service-panel__index-marker {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .service-panel__index-marker::before {
+    content: "/";
+    color: var(--brand);
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .service-panel__index-marker i {
+    display: none;
+  }
+
+  .service-panel__index-marker span {
+    color: var(--brand);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .service-panel__content {
+    display: contents;
+  }
+
+  .service-panel__intro {
+    order: 2;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .service-panel__label {
+    gap: 0.5rem;
+  }
+
+  .service-panel__intro h2 {
+    max-width: 100%;
+    font-size: clamp(2.625rem, 11vw, 3.625rem);
+    line-height: 0.95;
+  }
+
+  .service-panel__intro p {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .service-panel__budget-link {
+    margin-top: 0.25rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .service-panel__media {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0.15rem 0 0.9rem;
+    aspect-ratio: 4 / 5;
+  }
+
+  .service-panel__media img {
+    height: 100%;
+  }
+
+  .service-panel__about {
+    order: 4;
+    gap: 0.85rem;
+    width: 100%;
+    margin-top: 0.65rem;
+  }
+
+  .service-panel__about p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .service-panel__divider {
+    order: 5;
+    margin-top: 0.35rem;
+  }
+
+  .service-panel__activities {
+    order: 6;
+    gap: 0.95rem;
+    width: 100%;
+  }
+
+  .service-panel__activities ul,
+  .service-panel__activity-columns {
+    grid-template-columns: 1fr;
+    row-gap: 0.9rem;
+  }
+
+  .service-panel__activity-columns {
+    column-gap: 0;
+  }
+
+  .service-panel__activity-item--full,
+  .service-panel__activity-item--left,
+  .service-panel__activity-item--right {
+    grid-column: 1 / -1;
+  }
+
+  .service-panel__activities p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

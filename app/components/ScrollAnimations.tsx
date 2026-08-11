@@ -21,6 +21,7 @@ const subtleStagger = 0.1;
 export function ScrollAnimations() {
   useEffect(() => {
     const shouldReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileViewport = window.matchMedia("(max-width: 900px)").matches;
 
     if (shouldReduceMotion) {
       return;
@@ -32,11 +33,11 @@ export function ScrollAnimations() {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.fromTo(
           element,
-          { autoAlpha: 0, y: 56 },
+          { autoAlpha: 0, y: isMobileViewport ? 22 : 56 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: revealDuration,
+            duration: isMobileViewport ? 0.85 : revealDuration,
             ease: motionEase,
             scrollTrigger: {
               trigger: element,
@@ -51,11 +52,11 @@ export function ScrollAnimations() {
 
         gsap.fromTo(
           staggerItems,
-          { autoAlpha: 0, y: 42 },
+          { autoAlpha: 0, y: isMobileViewport ? 20 : 42 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: staggerDuration,
+            duration: isMobileViewport ? 0.85 : staggerDuration,
             ease: motionEase,
             stagger: subtleStagger,
             scrollTrigger: {
@@ -71,8 +72,9 @@ export function ScrollAnimations() {
         const lateralLine = container.querySelector("[data-lateral-line]");
         const lateralVisual = container.querySelector("[data-lateral-visual]");
         const revealDirection = container.dataset.lateralReveal;
-        const initialX = revealDirection === "right" ? 40 : -40;
-        const initialVisualX = revealDirection === "right" ? -40 : 40;
+        const lateralDistance = isMobileViewport ? 18 : 40;
+        const initialX = revealDirection === "right" ? lateralDistance : -lateralDistance;
+        const initialVisualX = revealDirection === "right" ? -lateralDistance : lateralDistance;
         const lineTransformOrigin = revealDirection === "right" ? "right center" : "left center";
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -97,7 +99,7 @@ export function ScrollAnimations() {
           {
             autoAlpha: 1,
             x: 0,
-            duration: lateralTextDuration,
+            duration: isMobileViewport ? 0.9 : lateralTextDuration,
             ease: motionEase,
             stagger: subtleStagger,
           },
@@ -112,7 +114,7 @@ export function ScrollAnimations() {
               autoAlpha: 1,
               x: 0,
               y: 0,
-              duration: lateralVisualDuration,
+              duration: isMobileViewport ? 0.9 : lateralVisualDuration,
               ease: motionEase,
             },
             0.14,
@@ -142,11 +144,11 @@ export function ScrollAnimations() {
 
         gsap.fromTo(
           aboutItems,
-          { autoAlpha: 0, y: 30 },
+          { autoAlpha: 0, y: isMobileViewport ? 20 : 30 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: aboutTextDuration,
+            duration: isMobileViewport ? 0.85 : aboutTextDuration,
             ease: motionEase,
             stagger: subtleStagger,
             scrollTrigger: {
@@ -193,32 +195,40 @@ export function ScrollAnimations() {
           },
         );
 
-        gsap.to(image, {
-          yPercent: -4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: imageWrapper,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.9,
-          },
-        });
+        if (!isMobileViewport) {
+          gsap.to(image, {
+            yPercent: -4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: imageWrapper,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          });
+        }
       });
 
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: ".hero-section",
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.85,
-          },
-        })
-        .to(".hero-media", { scale: 1.04, yPercent: 5, ease: "none" }, 0)
-        .to(".hero-title", { autoAlpha: 0, yPercent: -12, ease: "none" }, 0)
-        .to(".hero-copy", { autoAlpha: 0, yPercent: -8, ease: "none" }, 0);
+      if (!isMobileViewport) {
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: ".hero-section",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.85,
+            },
+          })
+          .to(".hero-media", { scale: 1.04, yPercent: 5, ease: "none" }, 0)
+          .to(".hero-title", { autoAlpha: 0, yPercent: -12, ease: "none" }, 0)
+          .to(".hero-copy", { autoAlpha: 0, yPercent: -8, ease: "none" }, 0);
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax-image]").forEach((image) => {
+        if (isMobileViewport) {
+          return;
+        }
+
         gsap.to(image, {
           yPercent: -8,
           scale: 1.04,
